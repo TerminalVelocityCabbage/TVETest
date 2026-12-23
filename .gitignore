@@ -47,3 +47,6 @@ bin/
 
 ### TVE ###
 mods/*
+
+### LWJGL natives, unpacked when run ###
+.lwjgl/

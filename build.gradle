@@ -1,2 +1,9 @@
 group 'com.terminalvelocitycabbage.game'
 version '1.0-SNAPSHOT'
+
+//Gradle 9 no longer supplies the launcher that the engine's tests need
+project(':TerminalVelocityEngine2') {
+    plugins.withId('java') {
+        dependencies.add('testRuntimeOnly', 'org.junit.platform:junit-platform-launcher')
+    }
+}

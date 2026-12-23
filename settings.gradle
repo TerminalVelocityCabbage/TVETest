@@ -1,6 +1,8 @@
 rootProject.name = 'TVETest'
 
 include(":TerminalVelocityEngine2")
+include ':TVEvents'
+project(':TVEvents').projectDir = file('TerminalVelocityEngine2/TVEvents')
 
 include ':GameClient'
 include ':GameServer'
