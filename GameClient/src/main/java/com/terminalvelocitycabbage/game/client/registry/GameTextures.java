@@ -1,5 +1,6 @@
 package com.terminalvelocitycabbage.game.client.registry;
 
+import com.terminalvelocitycabbage.engine.client.renderer.materials.TextureArray;
 import com.terminalvelocitycabbage.engine.registry.Identifier;
 import com.terminalvelocitycabbage.game.client.GameClient;
 import com.terminalvelocitycabbage.templates.events.ConfigureTexturesEvent;
@@ -18,9 +19,18 @@ public class GameTextures {
     public static final Identifier PIG = TEXTURE.identifierOf(GameClient.ID, "pig_test");
     public static final Identifier TYRANNOSAURUS = TEXTURE.identifierOf(GameClient.ID, "tyranosaurus_adult_adult_male_tlw");
 
+    public static final Identifier PARTICLE_BLOCK = TEXTURE.identifierOf(GameClient.ID, "particles/block");
+    public static final Identifier PARTICLE_SMOKE = TEXTURE.identifierOf(GameClient.ID, "particles/smoke");
+    public static final Identifier PARTICLE_SPARK = TEXTURE.identifierOf(GameClient.ID, "particles/spark");
+    public static final Identifier[] PARTICLE_FLAME = {
+            TEXTURE.identifierOf(GameClient.ID, "particles/flame_0"), TEXTURE.identifierOf(GameClient.ID, "particles/flame_1"),
+            TEXTURE.identifierOf(GameClient.ID, "particles/flame_2"), TEXTURE.identifierOf(GameClient.ID, "particles/flame_3")};
+
     //Atlases
     public static Identifier DEFAULT_SCENE_ATLAS;
     public static Identifier UI_TEXTURE_ATLAS;
+    //Texture arrays
+    public static Identifier PARTICLE_TEXTURES;
 
     public static void cacheTextures(ConfigureTexturesEvent event) {
 
@@ -35,6 +45,12 @@ public class GameTextures {
         event.addTexture(HAPPY, DEFAULT_SCENE_ATLAS, UI_TEXTURE_ATLAS);
         event.addTexture(PIG, DEFAULT_SCENE_ATLAS);
         event.addTexture(TYRANNOSAURUS, DEFAULT_SCENE_ATLAS);
+
+        PARTICLE_TEXTURES = event.registerTextureArray(GameClient.ID, "particles", TextureArray.Config.DEFAULT);
+        event.addTexture(PARTICLE_BLOCK, PARTICLE_TEXTURES);
+        event.addTexture(PARTICLE_SMOKE, PARTICLE_TEXTURES);
+        event.addTexture(PARTICLE_SPARK, PARTICLE_TEXTURES);
+        for (var frame : PARTICLE_FLAME) event.addTexture(frame, PARTICLE_TEXTURES);
     }
 
 }

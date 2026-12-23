@@ -15,3 +15,11 @@ apply from: file('../TerminalVelocityEngine2/gradleScripts/dependenciesClient.gr
 dependencies {
     api project(':GameCommon')
 }
+
+//The particle scene, to try out every particle option
+tasks.register('runParticles', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = application.mainClass
+    args 'particles'
+}

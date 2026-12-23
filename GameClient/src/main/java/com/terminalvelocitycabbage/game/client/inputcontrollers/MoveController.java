@@ -18,6 +18,7 @@ public class MoveController extends GroupedController6f {
     @Override
     public void act() {
         var player = getPlayer();
+        if (player == null) return;
         var rotation = player.getComponent(PitchYawRotationComponent.class).getRotation();
         Vector3f movement = new Vector3f((
                 getLeftAmount() - getRightAmount()) * .25f,
@@ -25,10 +26,11 @@ public class MoveController extends GroupedController6f {
                 (getForwardAmount() - getBackwardAmount()) * .25f
         );
         movement.rotateY(rotation.x(), movement);
-        getPlayer().getComponent(PositionComponent.class).move(movement);
+        player.getComponent(PositionComponent.class).move(movement);
     }
 
     private Entity getPlayer() {
-        return GameClient.getInstance().getManager().getFirstEntityWith(PlayerCameraComponent.class, PositionComponent.class, PitchYawRotationComponent.class);
+        //null until the scene has created it, which input polling can come before
+        return GameClient.getInstance().getManager().getEntitiesWith(PlayerCameraComponent.class, PositionComponent.class, PitchYawRotationComponent.class).stream().findFirst().orElse(null);
     }
 }

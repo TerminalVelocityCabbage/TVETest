@@ -19,13 +19,15 @@ public class LookAroundController extends GroupedController4f {
 
     @Override
     public void act() {
-        if (modifier.isPressed()) {
-            getPlayer().getComponent(PitchYawRotationComponent.class).rotate(getRightAmount() - getLeftAmount(), getUpwardAmount() - getDownwardAmount());
+        var player = getPlayer();
+        if (player != null && modifier.isPressed()) {
+            player.getComponent(PitchYawRotationComponent.class).rotate(getRightAmount() - getLeftAmount(), getUpwardAmount() - getDownwardAmount());
         }
     }
 
     private Entity getPlayer() {
-        return GameClient.getInstance().getManager().getFirstEntityWith(PlayerCameraComponent.class, PositionComponent.class, PitchYawRotationComponent.class);
+        //null until the scene has created it, which input polling can come before
+        return GameClient.getInstance().getManager().getEntitiesWith(PlayerCameraComponent.class, PositionComponent.class, PitchYawRotationComponent.class).stream().findFirst().orElse(null);
 
     }
 }

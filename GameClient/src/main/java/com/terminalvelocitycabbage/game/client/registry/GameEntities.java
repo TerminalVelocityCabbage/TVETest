@@ -12,6 +12,7 @@ import com.terminalvelocitycabbage.templates.ecs.components.ModelComponent;
 import com.terminalvelocitycabbage.templates.ecs.components.TransformationComponent;
 import com.terminalvelocitycabbage.templates.ecs.components.VelocityComponent;
 import com.terminalvelocitycabbage.templates.ecs.systems.AnimationSystem;
+import com.terminalvelocitycabbage.templates.ecs.systems.ParticleSystem;
 import com.terminalvelocitycabbage.templates.events.EntityComponentRegistrationEvent;
 import com.terminalvelocitycabbage.templates.events.EntitySystemRegistrationEvent;
 import com.terminalvelocitycabbage.templates.events.EntityTemplateRegistrationEvent;
@@ -39,6 +40,7 @@ public class GameEntities {
     public static void createSystems(EntitySystemRegistrationEvent event) {
         event.createSystem(RotateEntitiesSystem.class);
         event.createSystem(AnimationSystem.class);
+        event.createSystem(ParticleSystem.class);
     }
 
     public static void createEntityTemplates(EntityTemplateRegistrationEvent event) {

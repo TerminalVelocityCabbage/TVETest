@@ -7,15 +7,21 @@ import com.terminalvelocitycabbage.game.client.registry.*;
 import com.terminalvelocitycabbage.game.common.GameCommon;
 import com.terminalvelocitycabbage.templates.events.*;
 
+import java.util.List;
+
 public class GameClient extends ClientBase {
 
     public static final String ID = GameCommon.ID;
+
+    //Run with the argument "particles" to open the particle scene instead of the default one
+    private static boolean particles;
 
     public GameClient() {
         super(ID, 50);
     }
 
     public static void main(String[] args) {
+        particles = List.of(args).contains("particles");
         GameClient client = new GameClient();
         client.start();
     }
@@ -45,11 +51,15 @@ public class GameClient extends ClientBase {
         super.init();
 
         //Create windows based on some initial properties
-        WindowProperties defaultWindow = new WindowProperties(600, 400, "initial window", GameScenes.DEFAULT_SCENE);
+        WindowProperties defaultWindow = particles
+                ? new WindowProperties(1280, 720, "Particles", GameScenes.PARTICLE_SCENE)
+                : new WindowProperties(600, 400, "initial window", GameScenes.DEFAULT_SCENE);
         //WindowProperties secondWindow = new WindowProperties(600, 400, "second window", identifierOf("game2"));
         long primaryWindow = getWindowManager().createNewWindow(defaultWindow);
         //getWindowManager().createNewWindow(secondWindow);
         getWindowManager().focusWindow(primaryWindow);
+
+        if (particles) return; //nothing to connect to
 
         connect("127.0.0.1", 4132);
 
@@ -60,6 +70,7 @@ public class GameClient extends ClientBase {
     @Override
     public void destroy() {
         super.destroy();
+        if (particles) return;
         //Close the client connection
         disconnect();
     }
